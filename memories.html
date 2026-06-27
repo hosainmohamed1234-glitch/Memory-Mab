@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ذكرياتي — خريطة السودان</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="memories-page">
+
+  <nav class="navbar">
+    <div class="nav-brand">🇸🇩 <span>ذاكرة السودان</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">🗺️ الخريطة</a></li>
+      <li><a href="memories.html" class="active">📖 ذكرياتي</a></li>
+      <li><a href="admin.html">🛡️ الأدمن</a></li>
+      <li><a href="contact.html">📞 تواصل</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-username">👤</span>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <main class="memories-main">
+    <div class="memories-header">
+      <h1>📖 ذكرياتي على خريطة السودان</h1>
+      <p>كل الذكريات التي سجّلتها في رحلتك مع وطنك</p>
+
+      <!-- إحصائيات -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">ذكرى مسجلة</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-states">0</span>
+          <span class="stat-label">ولاية ملوّنة</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-words">0</span>
+          <span class="stat-label">كلمة كُتبت</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- أدوات البحث والفلترة -->
+    <div class="memories-toolbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="memory-search" placeholder="ابحث في ذكرياتك..." oninput="filterMemories()" />
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterByColor('all', this)">الكل</button>
+        <div id="color-filters"></div>
+      </div>
+      <select id="sort-select" onchange="sortMemories()">
+        <option value="newest">الأحدث أولاً</option>
+        <option value="oldest">الأقدم أولاً</option>
+        <option value="alpha">أبجدياً</option>
+      </select>
+    </div>
+
+    <!-- بطاقات الذكريات -->
+    <div id="memories-grid" class="memories-grid">
+      <!-- يتم توليدها بواسطة JS -->
+    </div>
+
+    <!-- رسالة الفراغ -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">📭</div>
+      <h3>لا توجد ذكريات بعد</h3>
+      <p>اذهب إلى الخريطة وابدأ بتسجيل ذكرياتك</p>
+      <a href="index.html" class="btn-go-map">🗺️ اذهب للخريطة</a>
+    </div>
+  </main>
+
+  <!-- نافذة تفاصيل الذكرى -->
+  <div id="detail-modal" class="modal-overlay hidden">
+    <div class="modal-box detail-box">
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+      <div class="detail-color-strip" id="detail-color-strip"></div>
+      <div class="detail-content">
+        <h2 id="detail-state">اسم الولاية</h2>
+        <div class="detail-meta">
+          <span id="detail-date">التاريخ</span>
+          <span id="detail-color-label">اللون</span>
+        </div>
+        <p id="detail-text">نص الذكرى</p>
+        <div class="detail-actions">
+          <button class="btn-edit-detail" onclick="editMemory()">✏️ تعديل</button>
+          <button class="btn-delete-detail" onclick="deleteMemory()">🗑️ حذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

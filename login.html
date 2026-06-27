@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>خريطة السودان التفاعلية — تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+
+  <!-- خلفية متحركة -->
+  <div class="auth-bg">
+    <div class="star" style="--x:10%;--y:20%;--d:2.1s"></div>
+    <div class="star" style="--x:30%;--y:60%;--d:3.4s"></div>
+    <div class="star" style="--x:55%;--y:15%;--d:1.8s"></div>
+    <div class="star" style="--x:75%;--y:45%;--d:2.7s"></div>
+    <div class="star" style="--x:88%;--y:70%;--d:3.1s"></div>
+    <div class="star" style="--x:20%;--y:80%;--d:2.4s"></div>
+    <div class="star" style="--x:65%;--y:85%;--d:1.6s"></div>
+    <!-- صورة خريطة شفافة في الخلفية -->
+    <div class="bg-map-silhouette">🗺️</div>
+  </div>
+
+  <div class="auth-container">
+
+    <!-- الجانب التعريفي -->
+    <div class="auth-left">
+      <div class="auth-logo">🇸🇩</div>
+      <h1 class="auth-headline">ذاكرة السودان</h1>
+      <p class="auth-tagline">كل ولاية حكاية… سجّل ذكرياتك على خريطة وطنك</p>
+
+      <div class="auth-quotes">
+        <div class="quote active">
+          <span class="quote-icon">✨</span>
+          <p>"الذاكرة وطن لا يُسرق"</p>
+        </div>
+        <div class="quote">
+          <span class="quote-icon">🌍</span>
+          <p>"في كل بقعة من السودان قصة تستحق أن تُروى"</p>
+        </div>
+        <div class="quote">
+          <span class="quote-icon">🏡</span>
+          <p>"الجذور لا تنسى… والذكريات لا تبلى"</p>
+        </div>
+        <div class="quote">
+          <span class="quote-icon">💛</span>
+          <p>"لوّن خريطتك بألوان أيامك الجميلة"</p>
+        </div>
+      </div>
+
+      <div class="auth-illustration">
+        <div class="floating-card fc1">📍 الخرطوم</div>
+        <div class="floating-card fc2">🎨 لوّن ذكرياتك</div>
+        <div class="floating-card fc3">📝 اكتب حكايتك</div>
+      </div>
+    </div>
+
+    <!-- الجانب الأيمن: نموذج -->
+    <div class="auth-right">
+      <!-- تبويبات -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">تسجيل الدخول</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">إنشاء حساب</button>
+      </div>
+
+      <!-- نموذج تسجيل الدخول -->
+      <div id="form-login" class="auth-form active">
+        <h2>مرحباً بعودتك 👋</h2>
+        <p class="form-sub">سجّل دخولك وتصفح ذكرياتك على الخريطة</p>
+
+        <div class="input-group">
+          <label>البريد الإلكتروني</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="login-email" placeholder="example@email.com" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>كلمة المرور</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-password" placeholder="أدخل كلمة المرور" />
+            <button class="toggle-pass" onclick="togglePass('login-password')">👁</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" /> تذكرني
+          </label>
+          <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button class="btn-auth" onclick="doLogin()">دخول إلى الخريطة 🗺️</button>
+
+        <div class="divider"><span>أو</span></div>
+
+        <button class="btn-demo" onclick="demoLogin()">🔑 دخول تجريبي كضيف</button>
+        <button class="btn-admin" onclick="adminLogin()">🛡️ دخول كأدمن</button>
+
+        <div id="login-msg" class="form-msg"></div>
+      </div>
+
+      <!-- نموذج إنشاء حساب -->
+      <div id="form-register" class="auth-form">
+        <h2>انضم إلينا 🌟</h2>
+        <p class="form-sub">أنشئ حسابك وابدأ رحلتك مع خريطة السودان</p>
+
+        <div class="input-group">
+          <label>الاسم الكامل</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="reg-name" placeholder="اسمك الكامل" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>البريد الإلكتروني</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="reg-email" placeholder="example@email.com" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>كلمة المرور</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="reg-password" placeholder="٨ أحرف على الأقل" />
+            <button class="toggle-pass" onclick="togglePass('reg-password')">👁</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>تأكيد كلمة المرور</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="reg-confirm" placeholder="أعد إدخال كلمة المرور" />
+          </div>
+        </div>
+
+        <label class="checkbox-label terms">
+          <input type="checkbox" id="agree-terms" />
+          أوافق على <a href="#">شروط الاستخدام</a>
+        </label>
+
+        <button class="btn-auth" onclick="doRegister()">إنشاء الحساب 🚀</button>
+        <div id="reg-msg" class="form-msg"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

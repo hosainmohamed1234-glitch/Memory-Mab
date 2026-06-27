@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>خريطة السودان التفاعلية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="map-page">
+
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="nav-brand">🇸🇩 <span>ذاكرة السودان</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">🗺️ الخريطة</a></li>
+      <li><a href="memories.html">📖 ذكرياتي</a></li>
+      <li><a href="admin.html">🛡️ الأدمن</a></li>
+      <li><a href="contact.html">📞 تواصل</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-username">👤 الضيف</span>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="map-main">
+    <div class="map-header">
+      <h1>🗺️ خريطة السودان التفاعلية</h1>
+      <p>اضغط على أي ولاية لتسجيل ذكرياتك وتلوينها بلون يعبر عنها</p>
+    </div>
+
+    <!-- حاوية الخريطة -->
+    <div class="map-container">
+      <!-- الخريطة SVG التفاعلية لولايات السودان -->
+      <div class="map-wrapper">
+        <svg id="sudan-map" viewBox="0 0 600 750" xmlns="http://www.w3.org/2000/svg">
+          <!-- خلفية -->
+          <rect width="600" height="750" fill="#1a2a3a" rx="12"/>
+          
+          <!-- حدود السودان الخارجية -->
+          <path class="sudan-border" d="M200,30 L380,30 L420,60 L460,80 L490,120 L510,160 L520,200 L530,250 L535,300 L530,350 L520,390 L510,420 L500,450 L480,480 L460,510 L440,540 L420,570 L400,600 L380,630 L360,660 L340,680 L320,700 L300,710 L280,700 L260,690 L240,675 L220,660 L200,640 L180,620 L160,595 L145,570 L135,540 L128,510 L122,480 L118,450 L115,420 L112,380 L108,340 L105,300 L108,260 L112,220 L118,185 L128,155 L140,125 L158,95 L178,65 Z" fill="#0f1f2e" stroke="#2a4a6a" stroke-width="2"/>
+
+          <!-- ===== ولايات السودان الـ 18 ===== -->
+
+          <!-- الخرطوم -->
+          <g class="state-group" data-state="الخرطوم" onclick="stateClick(this)">
+            <path d="M270,340 L310,335 L320,360 L315,385 L280,390 L265,370 Z" class="state-path" data-id="khartoum"/>
+            <text x="290" y="368" class="state-label">الخرطوم</text>
+          </g>
+
+          <!-- الجزيرة -->
+          <g class="state-group" data-state="الجزيرة" onclick="stateClick(this)">
+            <path d="M265,390 L315,385 L325,415 L320,445 L275,450 L260,420 Z" class="state-path" data-id="gezira"/>
+            <text x="290" y="422" class="state-label">الجزيرة</text>
+          </g>
+
+          <!-- سنار -->
+          <g class="state-group" data-state="سنار" onclick="stateClick(this)">
+            <path d="M275,450 L320,445 L335,475 L330,510 L285,515 L268,485 Z" class="state-path" data-id="sinnar"/>
+            <text x="303" y="484" class="state-label">سنار</text>
+          </g>
+
+          <!-- النيل الأبيض -->
+          <g class="state-group" data-state="النيل الأبيض" onclick="stateClick(this)">
+            <path d="M220,430 L265,420 L275,450 L268,485 L225,490 L208,460 Z" class="state-path" data-id="white-nile"/>
+            <text x="243" y="460" class="state-label" font-size="8">النيل الأبيض</text>
+          </g>
+
+          <!-- النيل الأزرق -->
+          <g class="state-group" data-state="النيل الأزرق" onclick="stateClick(this)">
+            <path d="M330,480 L380,470 L395,505 L390,540 L340,545 L325,510 Z" class="state-path" data-id="blue-nile"/>
+            <text x="358" y="512" class="state-label" font-size="8">النيل الأزرق</text>
+          </g>
+
+          <!-- القضارف -->
+          <g class="state-group" data-state="القضارف" onclick="stateClick(this)">
+            <path d="M380,400 L430,390 L445,425 L440,460 L390,465 L375,435 Z" class="state-path" data-id="gedaref"/>
+            <text x="408" y="432" class="state-label">القضارف</text>
+          </g>
+
+          <!-- كسلا -->
+          <g class="state-group" data-state="كسلا" onclick="stateClick(this)">
+            <path d="M430,330 L480,315 L495,350 L490,385 L440,395 L425,362 Z" class="state-path" data-id="kassala"/>
+            <text x="458" y="360" class="state-label">كسلا</text>
+          </g>
+
+          <!-- البحر الأحمر -->
+          <g class="state-group" data-state="البحر الأحمر" onclick="stateClick(this)">
+            <path d="M450,200 L510,175 L525,225 L515,285 L460,295 L440,250 Z" class="state-path" data-id="red-sea"/>
+            <text x="480" y="245" class="state-label" font-size="8">البحر الأحمر</text>
+          </g>
+
+          <!-- نهر النيل -->
+          <g class="state-group" data-state="نهر النيل" onclick="stateClick(this)">
+            <path d="M290,230 L345,220 L355,270 L350,310 L305,320 L285,285 Z" class="state-path" data-id="river-nile"/>
+            <text x="318" y="272" class="state-label" font-size="8">نهر النيل</text>
+          </g>
+
+          <!-- الشمالية -->
+          <g class="state-group" data-state="الشمالية" onclick="stateClick(this)">
+            <path d="M250,100 L360,90 L375,150 L365,200 L340,220 L290,230 L250,210 L235,165 Z" class="state-path" data-id="northern"/>
+            <text x="307" y="165" class="state-label">الشمالية</text>
+          </g>
+
+          <!-- شمال دارفور -->
+          <g class="state-group" data-state="شمال دارفور" onclick="stateClick(this)">
+            <path d="M115,140 L210,130 L220,180 L215,230 L165,240 L118,225 L110,185 Z" class="state-path" data-id="north-darfur"/>
+            <text x="163" y="188" class="state-label" font-size="8">ش. دارفور</text>
+          </g>
+
+          <!-- وسط دارفور -->
+          <g class="state-group" data-state="وسط دارفور" onclick="stateClick(this)">
+            <path d="M118,225 L165,240 L170,285 L162,325 L120,330 L108,290 Z" class="state-path" data-id="central-darfur"/>
+            <text x="138" y="285" class="state-label" font-size="8">و. دارفور</text>
+          </g>
+
+          <!-- غرب دارفور -->
+          <g class="state-group" data-state="غرب دارفور" onclick="stateClick(this)">
+            <path d="M108,290 L120,330 L118,375 L108,420 L115,455 L112,480 L118,510 L108,540 L118,570 L128,595 L115,610 L108,580 L100,545 L95,505 L92,460 L90,420 L93,380 L98,340 L103,305 Z" class="state-path" data-id="west-darfur"/>
+            <text x="105" y="430" class="state-label" font-size="7">غ. دارفور</text>
+          </g>
+
+          <!-- جنوب دارفور -->
+          <g class="state-group" data-state="جنوب دارفور" onclick="stateClick(this)">
+            <path d="M120,375 L165,365 L175,405 L168,445 L148,480 L120,490 L108,455 L115,420 Z" class="state-path" data-id="south-darfur"/>
+            <text x="140" y="430" class="state-label" font-size="8">ج. دارفور</text>
+          </g>
+
+          <!-- شرق دارفور -->
+          <g class="state-group" data-state="شرق دارفور" onclick="stateClick(this)">
+            <path d="M162,325 L215,315 L225,355 L220,395 L175,405 L165,365 Z" class="state-path" data-id="east-darfur"/>
+            <text x="192" y="366" class="state-label" font-size="8">ش. دارفور</text>
+          </g>
+
+          <!-- شمال كردفان -->
+          <g class="state-group" data-state="شمال كردفان" onclick="stateClick(this)">
+            <path d="M215,230 L285,225 L290,275 L280,315 L230,320 L215,285 Z" class="state-path" data-id="north-kordofan"/>
+            <text x="250" y="275" class="state-label" font-size="7">ش. كردفان</text>
+          </g>
+
+          <!-- جنوب كردفان -->
+          <g class="state-group" data-state="جنوب كردفان" onclick="stateClick(this)">
+            <path d="M220,395 L265,385 L270,425 L265,460 L225,465 L210,435 Z" class="state-path" data-id="south-kordofan"/>
+            <text x="241" y="430" class="state-label" font-size="7">ج. كردفان</text>
+          </g>
+
+          <!-- غرب كردفان -->
+          <g class="state-group" data-state="غرب كردفان" onclick="stateClick(this)">
+            <path d="M168,445 L208,435 L215,470 L210,505 L168,512 L148,480 Z" class="state-path" data-id="west-kordofan"/>
+            <text x="185" y="480" class="state-label" font-size="7">غ. كردفان</text>
+          </g>
+
+          <!-- نقاط المدن الكبرى -->
+          <g class="cities-layer">
+            <circle cx="293" cy="362" r="4" fill="#FFD700" class="city-dot" data-city="الخرطوم"/>
+            <circle cx="320" cy="430" r="3" fill="#FFD700" class="city-dot" data-city="ود مدني"/>
+            <circle cx="458" cy="355" r="3" fill="#FFD700" class="city-dot" data-city="كسلا"/>
+            <circle cx="470" cy="240" r="3" fill="#FFD700" class="city-dot" data-city="بورتسودان"/>
+            <circle cx="310" cy="160" r="3" fill="#FFD700" class="city-dot" data-city="دنقلا"/>
+            <circle cx="142" cy="190" r="3" fill="#FFD700" class="city-dot" data-city="الفاشر"/>
+            <circle cx="250" cy="270" r="3" fill="#FFD700" class="city-dot" data-city="الأبيض"/>
+          </g>
+
+          <!-- شبكة خطوط الطول والعرض الخفية -->
+          <g class="grid-lines" opacity="0.08">
+            <line x1="200" y1="0" x2="200" y2="750" stroke="#8ab4d4" stroke-width="0.5"/>
+            <line x1="300" y1="0" x2="300" y2="750" stroke="#8ab4d4" stroke-width="0.5"/>
+            <line x1="400" y1="0" x2="400" y2="750" stroke="#8ab4d4" stroke-width="0.5"/>
+            <line x1="0" y1="200" x2="600" y2="200" stroke="#8ab4d4" stroke-width="0.5"/>
+            <line x1="0" y1="400" x2="600" y2="400" stroke="#8ab4d4" stroke-width="0.5"/>
+            <line x1="0" y1="600" x2="600" y2="600" stroke="#8ab4d4" stroke-width="0.5"/>
+          </g>
+
+          <!-- شعار الشمال -->
+          <text x="560" y="50" fill="#8ab4d4" font-size="12" font-family="Arial" opacity="0.6">N ↑</text>
+        </svg>
+
+        <!-- طبقة التلوين الديناميكية -->
+        <canvas id="color-overlay" style="display:none"></canvas>
+      </div>
+
+      <!-- مفتاح الخريطة -->
+      <div class="map-legend">
+        <h4>🎨 ألوان ذكرياتك</h4>
+        <div id="legend-items">
+          <p class="legend-empty">لم تُسجَّل ذكريات بعد</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- نافذة منبثقة: اسم الولاية -->
+  <div id="state-tooltip" class="state-tooltip hidden">
+    <span id="tooltip-name"></span>
+    <span class="tooltip-hint">اضغط مرة أخرى للتفاصيل</span>
+  </div>
+
+  <!-- نافذة منبثقة: تسجيل الذكريات -->
+  <div id="memory-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <span id="modal-state-icon">📍</span>
+        <h2 id="modal-state-name">اسم الولاية</h2>
+        <p>سجّل ذكرياتك واختر لوناً يعبر عنها</p>
+      </div>
+
+      <div class="modal-body">
+        <!-- منطقة كتابة الذكريات -->
+        <div class="memory-section">
+          <label>✍️ اكتب ذكرياتك</label>
+          <textarea id="memory-text" placeholder="اكتب هنا ذكرياتك عن هذه المنطقة… كل لحظة جميلة عشتها، كل مكان زرته، كل شخص قابلته…" rows="5"></textarea>
+          <div class="char-count"><span id="char-count">0</span> / 500</div>
+        </div>
+
+        <!-- اختيار اللون -->
+        <div class="color-section">
+          <label>🎨 اختر لون ذكرياتك</label>
+          <p class="color-hint">كل لون يعبر عن مشاعر مختلفة</p>
+          <div class="color-grid" id="color-grid">
+            <!-- يتم توليدها بواسطة JS -->
+          </div>
+          <div id="selected-color-preview" class="selected-preview hidden">
+            <div id="preview-swatch"></div>
+            <span id="preview-label"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+        <button class="btn-confirm" onclick="confirmMemory()">✅ تأكيد وحفظ الذكريات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة التأكيد -->
+  <div id="success-popup" class="success-popup hidden">
+    <div class="success-content">
+      <div class="success-icon">🎉</div>
+      <h3>تم حفظ ذكرياتك!</h3>
+      <p id="success-msg"></p>
+      <div id="success-color-dot"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

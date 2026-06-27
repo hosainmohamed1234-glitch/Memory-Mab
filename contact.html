@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تواصل معنا — خريطة السودان</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="contact-page">
+
+  <nav class="navbar">
+    <div class="nav-brand">🇸🇩 <span>ذاكرة السودان</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">🗺️ الخريطة</a></li>
+      <li><a href="memories.html">📖 ذكرياتي</a></li>
+      <li><a href="admin.html">🛡️ الأدمن</a></li>
+      <li><a href="contact.html" class="active">📞 تواصل</a></li>
+    </ul>
+    <div class="nav-user">
+      <span id="nav-username">👤</span>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <main class="contact-main">
+
+    <!-- رأس الصفحة -->
+    <div class="contact-hero">
+      <div class="contact-hero-text">
+        <h1>تواصل معنا 💬</h1>
+        <p>نحن هنا للإجابة على أسئلتك ومقترحاتك. خريطة السودان مشروع من القلب ونرحب بكل تعليق.</p>
+      </div>
+      <div class="contact-hero-art">
+        <div class="contact-bubble b1">📩</div>
+        <div class="contact-bubble b2">🇸🇩</div>
+        <div class="contact-bubble b3">💬</div>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- بطاقات التواصل -->
+      <div class="contact-cards">
+        <h2>معلومات التواصل</h2>
+
+        <div class="contact-card">
+          <div class="cc-icon">👤</div>
+          <div class="cc-info">
+            <span class="cc-label">المسؤول</span>
+            <span class="cc-value">الحسين محمد فاضل</span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon">📧</div>
+          <div class="cc-info">
+            <span class="cc-label">البريد الإلكتروني</span>
+            <a href="mailto:hosainmohamed1234@gmail.com" class="cc-value cc-link">hosainmohamed1234@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon">📱</div>
+          <div class="cc-info">
+            <span class="cc-label">رقم الهاتف</span>
+            <a href="tel:0122330702" class="cc-value cc-link">0122330702</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon">🌍</div>
+          <div class="cc-info">
+            <span class="cc-label">الموقع</span>
+            <span class="cc-value">السودان</span>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="cc-icon">⏰</div>
+          <div class="cc-info">
+            <span class="cc-label">أوقات التواصل</span>
+            <span class="cc-value">السبت — الخميس، ٩ص — ٥م</span>
+          </div>
+        </div>
+
+        <!-- روابط التواصل الاجتماعي -->
+        <div class="social-links">
+          <h3>تابعنا على</h3>
+          <div class="social-row">
+            <a href="#" class="social-btn twitter">🐦 تويتر</a>
+            <a href="#" class="social-btn facebook">📘 فيسبوك</a>
+            <a href="#" class="social-btn instagram">📸 إنستغرام</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- نموذج التواصل -->
+      <div class="contact-form-wrap">
+        <h2>أرسل لنا رسالة ✉️</h2>
+        <p>سنرد عليك خلال 24 ساعة</p>
+
+        <div class="contact-form">
+          <div class="form-row-2">
+            <div class="input-group">
+              <label>الاسم الكامل *</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="c-name" placeholder="اسمك الكامل" />
+              </div>
+            </div>
+            <div class="input-group">
+              <label>رقم الجوال</label>
+              <div class="input-wrap">
+                <span class="input-icon">📱</span>
+                <input type="tel" id="c-phone" placeholder="09xxxxxxxx" />
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>البريد الإلكتروني *</label>
+            <div class="input-wrap">
+              <span class="input-icon">📧</span>
+              <input type="email" id="c-email" placeholder="example@email.com" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>موضوع الرسالة</label>
+            <select id="c-subject" class="select-input">
+              <option value="">اختر الموضوع</option>
+              <option value="bug">الإبلاغ عن مشكلة</option>
+              <option value="suggest">اقتراح تحسين</option>
+              <option value="collab">طلب تعاون</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>رسالتك *</label>
+            <textarea id="c-message" placeholder="اكتب رسالتك هنا..." rows="5"></textarea>
+          </div>
+
+          <div class="rating-section">
+            <label>تقييمك للموقع</label>
+            <div class="star-rating" id="star-rating">
+              <span class="star-r" data-val="1" onclick="setRating(1)">⭐</span>
+              <span class="star-r" data-val="2" onclick="setRating(2)">⭐</span>
+              <span class="star-r" data-val="3" onclick="setRating(3)">⭐</span>
+              <span class="star-r" data-val="4" onclick="setRating(4)">⭐</span>
+              <span class="star-r" data-val="5" onclick="setRating(5)">⭐</span>
+            </div>
+            <span id="rating-label">لم تحدد تقييماً بعد</span>
+          </div>
+
+          <button class="btn-auth btn-send" onclick="sendContact()">
+            📤 إرسال الرسالة
+          </button>
+
+          <div id="contact-msg" class="form-msg"></div>
+        </div>
+
+        <!-- الأسئلة الشائعة -->
+        <div class="faq-section">
+          <h3>❓ أسئلة شائعة</h3>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">كيف أُسجّل ذكرياتي على الخريطة؟ <span class="faq-arrow">▼</span></div>
+            <div class="faq-a">اضغط على أي ولاية في الخريطة مرتين، ستظهر نافذة تتيح لك كتابة ذكرياتك واختيار اللون.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">هل بياناتي آمنة؟ <span class="faq-arrow">▼</span></div>
+            <div class="faq-a">نعم، بياناتك مخزنة محلياً في متصفحك ولا تُرفع لأي خادم خارجي.</div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-q">هل يمكنني حذف ذكرى سجّلتها؟ <span class="faq-arrow">▼</span></div>
+            <div class="faq-a">نعم، اذهب إلى صفحة "ذكرياتي" واضغط على زر الحذف في أي بطاقة ذكرى.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- رسالة الإرسال الناجح -->
+  <div id="send-success" class="success-popup hidden">
+    <div class="success-content">
+      <div class="success-icon">📨</div>
+      <h3>تم إرسال رسالتك!</h3>
+      <p>سنرد عليك في أقرب وقت ممكن على بريدك الإلكتروني.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
